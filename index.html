@@ -77,7 +77,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,4vw,44px);lin
 .proj p{margin:0 0 12px;color:var(--muted)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0;list-style:none}
 .tags li{font-size:13px;font-weight:500;padding:3px 10px;border-radius:999px;background:var(--blue-soft);color:#16348F}
-.links{display:flex;gap:18px;font-weight:600;font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:10px 18px;font-weight:600;font-size:15px}
 .more{margin-top:56px;display:grid;grid-template-columns:repeat(2,1fr);gap:36px 32px}
 .more .proj figure{aspect-ratio:16/11}
 .more .proj h3{font-size:20px}
@@ -164,7 +164,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
     <ul class="facts">
       <li><strong>First of my year</strong><span>Health Engineering, University of Málaga</span></li>
       <li><strong>8.81/10 average, 22 honours grades</strong><span>Biomedical Engineering track completed, Bioinformatics track in progress</span></li>
-      <li><strong>Final degree project (in progress)</strong><span>Predicting molecular alterations in lung adenocarcinoma from H&amp;E histology with pathology foundation models</span></li>
+      <li><strong>Final degree project (in progress)</strong><span>Predicting molecular alterations in lung adenocarcinoma from H&amp;E histology with pathology foundation models (<a href="https://huggingface.co/collections/antoniodoa9/pathology-foundation-models-luad-molecular-prediction-6b1ecda33b1621cfd5c6c3dd">Hugging Face collection</a>)</span></li>
       <li><strong>Peer mentor since 2024</strong><span>Helping first-year students at the ETSI Informática with maths and the degree</span></li>
       <li><strong>NVIDIA DLI certificate</strong><span>Fundamentals of Accelerated Computing with Modern CUDA C++</span></li>
     </ul>
@@ -229,12 +229,13 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
       <article class="proj">
         <figure><img src="img/sysbio.jpg" alt="First page of the aortic dissection systems biology report" loading="lazy"></figure>
         <h3>Aortic dissection protein network</h3>
-        <p>Systems biology group project: from the HPO phenotype HP:0002647 to a STRING interaction network, its topology, Louvain modules and functional enrichment. The whole analysis runs again with two scripts. In progress.</p>
-        <div class="links"><a href="https://github.com/antoniodoa9/project_template">View code</a><a href="https://github.com/antoniodoa9/project_template/blob/master/report/report.pdf">Read the report</a></div>
+        <p>Systems biology group project on HP:0002647 (41 HPO genes, 31 connected in STRING 12.5, 75 interactions, 6 Louvain modules, Q = 0.432) with null-model validation, RWR and DeepWalk candidate prioritization, GO enrichment and ChEMBL 37 drug mapping.</p>
+        <div class="links"><a href="https://github.com/antoniodoa9/project_template">View code</a><a href="https://huggingface.co/spaces/antoniodoa9/aortic-dissection-network-explorer">Interactive explorer</a><a href="https://huggingface.co/datasets/antoniodoa9/aortic-dissection-hp0002647-ppi-network">Dataset (HF)</a><a href="https://github.com/antoniodoa9/project_template/blob/master/report/report.pdf">Read the report</a></div>
       </article>
     </div>
 
     <ul class="small-list">
+      <li><a href="https://huggingface.co/spaces/antoniodoa9/es-clinical-ner-alk-demo">Spanish Clinical ALK Biomarker NER</a><br><span>Fine-tuned <a href="https://huggingface.co/antoniodoa9/mbert-es-clinical-ner-alk">mBERT</a> (F1 0.8267) and lightweight <a href="https://huggingface.co/antoniodoa9/distilbeto-es-clinical-ner-alk">DistilBETO</a> running client-side via Transformers.js and q8 ONNX</span></li>
       <li><a href="https://github.com/antoniodoa9/dexametasona-analisis-funcional">Dexamethasone functional analysis</a><br><span>ORA versus GSEA on MSigDB Hallmark gene sets</span></li>
       <li><a href="https://github.com/antoniodoa9/pab-proyecto">RAG over clinical guidelines</a><br><span>A local LLM that answers from a guideline and cites its pages</span></li>
       <li><a href="https://github.com/antoniodoa9/healthcalc_ISAgrupo03-Antonio">HealthCalc</a><br><span>Java health calculator built with testing, BDD and design patterns</span></li>
@@ -259,10 +260,10 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
     <h2>Tools I've used during the degree</h2>
     <p class="intro">Grouped by the kind of problem I used them for.</p>
     <div class="tools">
-      <div><h3>Data science and AI</h3><p>Python, R, scikit-learn, pandas, spaCy, NLTK, LangChain, ChromaDB, Ollama, Jupyter, Quarto, Shiny</p></div>
-      <div><h3>Bioinformatics</h3><p>Galaxy, Bioconductor (edgeR, limma, clusterProfiler, STRINGdb), gseapy, rentrez, Sanger and single-cell data</p></div>
+      <div><h3>Data science and AI</h3><p>Python, R, PyTorch, Hugging Face, Transformers, ONNX, scikit-learn, pandas, spaCy, NLTK, lifelines, scikit-survival, LangChain, ChromaDB, Ollama, Jupyter, Quarto, Shiny</p></div>
+      <div><h3>Bioinformatics</h3><p>Galaxy, Bioconductor (edgeR, limma, clusterProfiler, STRINGdb), igraph, HPO, ChEMBL, gseapy, rentrez, Sanger and single-cell data</p></div>
       <div><h3>Biomedical engineering</h3><p>MATLAB and Simulink, Modelica, LTspice, KiCad, mbed microcontrollers with Bluetooth Low Energy, AutoCAD, medical image processing</p></div>
-      <div><h3>Databases</h3><p>Oracle SQL and PL/SQL, MySQL, SQL Server, MongoDB, XML and XQuery, HL7</p></div>
+      <div><h3>Databases and health standards</h3><p>Oracle SQL and PL/SQL, MySQL, SQL Server, MongoDB, XML, XQuery and XSLT, HL7 FHIR R4, SNOMED CT, RDF/OWL, SPARQL, Protégé, Virtuoso</p></div>
       <div><h3>Software engineering</h3><p>Java, C#, Spring Boot, Maven, JUnit, Cucumber, UML with Visual Paradigm, Docker, Git</p></div>
       <div><h3>Low level and GPU</h3><p>C++, CUDA, MIPS assembly</p></div>
     </div>
@@ -277,6 +278,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
       <li><a href="mailto:antoniosanchezdona9@gmail.com">Email me</a></li>
       <li><a href="https://www.linkedin.com/in/antoniodoa9">LinkedIn</a></li>
       <li><a href="https://github.com/antoniodoa9">GitHub</a></li>
+      <li><a href="https://huggingface.co/antoniodoa9">Hugging Face</a></li>
       <li><a href="https://t.me/antoniodoa9">Telegram</a></li>
       <li><a href="https://www.instagram.com/antoniodoa9/">Instagram</a></li>
     </ul>
